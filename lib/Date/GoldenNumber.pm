@@ -4,7 +4,7 @@ use warnings;
 use Carp;
 use Exporter ();
 
-our $VERSION     = '1.22';
+our $VERSION     = '1.23';
 our @ISA         = qw(Exporter);
 # Give a hoot don't pollute, do not export more than needed by default
 our @EXPORT      = qw(golden);
@@ -140,6 +140,9 @@ More than one argument.
 =head1 WHAT USES THIS MODULE
 
 Nothing on CPAN depends on Date::GoldenNumber (checked 18 December 2026).
+L<Date::Indiction>, Roman Pavlov's module for the indiction (the 15-year
+cycle used to date Russian chronicles), points to it as another
+medieval West European way of dating years.
 
 From 2001 it shipped inside the Date-Passover distribution, because
 Date::Passover 1.x used it for the formula above. Date::Passover 2.00

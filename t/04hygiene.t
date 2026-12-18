@@ -63,6 +63,7 @@ for my $file ( sort glob 't/*.t' ) {
     like( $pm, qr/Date::Doomsday/, 'POD points to Date::Doomsday, the other Conway module' );
     like( $pm, qr/Date::SundayLetter/, 'POD points to Date::SundayLetter' );
     like( $pm, qr/DateTime::Event::Easter/, 'POD points to DateTime::Event::Easter' );
+    like( $pm, qr/L<Date::Indiction>/, 'POD mentions Date::Indiction, which points here' );
     like( $pm, qr{github\.com/rbowen/date-goldennumber}, 'POD gives the new repository' );
     unlike( $pm, qr{github\.com/rbowen/date-passover\b}, 'POD no longer gives the Passover repository as its source' );
     unlike( $pm, qr{http://www\.rcbowen\.com}, 'old home page link is gone' );

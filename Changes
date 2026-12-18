@@ -37,3 +37,7 @@ a distribution of its own.
 1.22  2026-12-18
     - t/04hygiene.t checks .gitignore only in a git checkout, so the
       tests pass from the CPAN tarball too.
+
+1.23  2026-12-18
+    - WHAT USES THIS MODULE mentions Roman Pavlov's Date::Indiction,
+      which points to this module.
