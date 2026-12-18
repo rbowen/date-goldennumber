@@ -1,0 +1,10 @@
+Changes
+LICENSE
+MANIFEST
+Makefile.PL
+README
+lib/Date/GoldenNumber.pm
+t/01goldennumber.t
+t/02reference.t
+t/03example.t
+t/04hygiene.t
