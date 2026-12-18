@@ -29,8 +29,7 @@ for my $file ( sort glob 't/*.t' ) {
     like( $t, qr/^done_testing\(\);/m, "$file ends with done_testing" );
 }
 
-TODO: {
-    local $TODO = 'the distribution is not packaged yet';
+{
 
     my %manifest = map { /^(\S+)/ ? ( $1 => 1 ) : () } split /\n/, slurp('MANIFEST');
     ok( scalar keys %manifest, 'there is a MANIFEST' );

@@ -22,3 +22,14 @@ a distribution of its own.
     - Its own distribution, Date-GoldenNumber, with its own repository:
       https://github.com/rbowen/date-goldennumber (history kept from
       Date-Passover). Makefile.PL, MANIFEST, LICENSE (Apache 2.0).
+
+1.21  2026-12-18
+    - Documentation: a JOHN CONWAY'S DATE CALCULATIONS section (the
+      Doomsday rule in Date-DayOfWeek, and this), the history of the
+      name, and an EXAMPLE: ROSH HASHANAH section with the formula
+      Date::Passover 1.x used, corrected. The 1.x code used 1367/2160 for
+      the Monday rule (it is 23269/25920) and subtracted 29 days instead
+      of 30 to move into October, putting 30 of the years 1900-2099 a day
+      out; t/03example.t checks the corrected formula for every one of
+      those years. WHAT USES THIS MODULE says nothing on CPAN does. The
+      old home page link is gone. README regenerated.

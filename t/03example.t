@@ -61,8 +61,7 @@ SKIP: {
 }
 
 # The POD has this example.
-TODO: {
-    local $TODO = 'the example is not in the POD yet';
+{
     open my $fh, '<', 'lib/Date/GoldenNumber.pm' or die $!;
     my $pod = do { local $/; <$fh> };
     like( $pod, qr/^=head1 EXAMPLE: ROSH HASHANAH$/m, 'POD has the EXAMPLE section' );

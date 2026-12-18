@@ -24,8 +24,12 @@ ok( $steps, 'goes up by one each year and wraps from 19 to 1, -1000 to 5000' );
 SKIP: {
     skip 'DateTime::Event::Easter is not installed', 1
         unless eval { require DateTime::Event::Easter; 1 };
-    my @diff = grep { golden($_) != DateTime::Event::Easter::golden_number($_) } -500 .. 5000;
-    is_deeply( \@diff, [], 'agrees with DateTime::Event::Easter for -500 to 5000' );
+    # Year 0 is left out: DateTime::Event::Easter 1.09's golden_number(0)
+    # croaks ("Year value '' should be numeric"), because it sets a missing
+    # year with ||=, which also catches 0.
+    my @diff = grep { golden($_) != DateTime::Event::Easter::golden_number($_) }
+        grep { $_ != 0 } -500 .. 5000;
+    is_deeply( \@diff, [], 'agrees with DateTime::Event::Easter for -500 to 5000, except year 0' );
 }
 
 # Errors come from the caller's line.
