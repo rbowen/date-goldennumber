@@ -4,7 +4,7 @@ use warnings;
 use Carp;
 use Exporter ();
 
-our $VERSION     = '1.17';
+our $VERSION     = '1.18';
 our @ISA         = qw(Exporter);
 # Give a hoot don't pollute, do not export more than needed by default
 our @EXPORT      = qw(golden);
