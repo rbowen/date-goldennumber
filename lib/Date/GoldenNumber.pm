@@ -4,7 +4,7 @@ use warnings;
 use Carp;
 use Exporter ();
 
-our $VERSION     = '1.18';
+our $VERSION     = '1.19';
 our @ISA         = qw(Exporter);
 # Give a hoot don't pollute, do not export more than needed by default
 our @EXPORT      = qw(golden);
@@ -82,10 +82,11 @@ The source is at L<https://github.com/rbowen/date-passover>.
 =cut
 
 sub golden {
+    croak "golden: takes one year" if @_ > 1;
     my $year = shift;
     croak "golden: a year is required" unless defined $year;
-    croak "golden: year '$year' is not an integer"
-      unless $year =~ /\A[+-]?\d+\z/;
+    croak "golden: year " . ( ref $year ? 'a reference' : "'$year'" ) . " is not an integer"
+      unless !ref $year && $year =~ /\A[+-]?\d+\z/;
     my $g = ( $year % 19 ) + 1;
     return $g;
 }

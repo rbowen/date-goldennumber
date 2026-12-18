@@ -37,8 +37,7 @@ for my $case ( [ [], qr/^golden: a year is required at \Q${\ __FILE__}\E line/ ]
     eval { golden(@$args) };
     like( $@, $want, 'golden(' . join( ',', @$args ) . ') croaks' );
 }
-TODO: {
-    local $TODO = 'a reference is not checked yet';
+{
     eval { golden( [] ) };
     like( $@, qr/^golden: year .* is not an integer/, 'golden([]) croaks' );
     eval { golden( 1, 2 ) };
