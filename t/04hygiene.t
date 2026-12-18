@@ -49,7 +49,11 @@ for my $file ( sort glob 't/*.t' ) {
     my ($license) = $pm =~ /^=head1 LICENSE\n(.*?)^=/ms;
     like( $license || '', qr/Copyright 2001-2026 Rich Bowen\./, 'POD has the copyright line' );
     like( slurp('Changes'), qr/^1\.18\b/m, 'Changes has this version' );
-    like( slurp('.gitignore'), qr/^blib\/$/m, '.gitignore ignores build files' );
+  SKIP: {
+        # .gitignore is in the git repository, not in the CPAN tarball.
+        skip 'not a git checkout', 1 unless -d '.git';
+        like( slurp('.gitignore'), qr/^blib\/$/m, '.gitignore ignores build files' );
+    }
 
     for my $section ( 'NAME', 'SYNOPSIS', 'DESCRIPTION', "JOHN CONWAY'S DATE CALCULATIONS",
         'EXAMPLE: ROSH HASHANAH', 'FUNCTIONS', 'ERRORS', 'WHAT USES THIS MODULE',

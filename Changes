@@ -33,3 +33,7 @@ a distribution of its own.
       out; t/03example.t checks the corrected formula for every one of
       those years. WHAT USES THIS MODULE says nothing on CPAN does. The
       old home page link is gone. README regenerated.
+
+1.22  2026-12-18
+    - t/04hygiene.t checks .gitignore only in a git checkout, so the
+      tests pass from the CPAN tarball too.
